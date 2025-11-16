@@ -1,22 +1,129 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             BackgroundColor="#E3C7C7"
-             x:Class="MusicApp.MainPage">
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="OdtwarzaczMuzyki.MainPage"
+    BackgroundColor="#F3F3F3">
+
+    <VerticalStackLayout Spacing="20" Padding="20">
+
+        <VerticalStackLayout>
+            <Label Text="MusicApp"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Twoja biblioteka muzyczna"
+                   FontSize="14"
+                   Opacity="0.6"
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <Button Text="Dodaj utwory"
+                Clicked="Add_Button_Clicked"
+                HorizontalOptions="Center"
+                WidthRequest="200"
+                HeightRequest="50"
+                BackgroundColor="#D6B8B8"
+                TextColor="Black"
+                CornerRadius="15"/>
+
+        <CollectionView x:Name="SongsCollectionView"
+                        SelectionMode="Single"
+                        HeightRequest="400">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Grid Padding="10"
+                          Margin="0,5"
+                          BackgroundColor="White"
+                          ColumnDefinitions="Auto, *"
+                          HeightRequest="60">
+
+                        <Image Source="music_icon.png"
+                               WidthRequest="40"
+                               HeightRequest="40"
+                               Grid.Column="0"/>
+
+                        <Label Text="{Binding Title}"
+                               FontSize="17"
+                               VerticalOptions="Center"
+                               Grid.Column="1"
+                               Margin="10,0,0,0"/>
+                    </Grid>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
 
 
-    <ScrollView>
-    <VerticalStackLayout Spacing="5">
-        <Border StrokeShape="RoundRectangle 20"
-                        BackgroundColor="White"
-                        Padding="10"
-                        HeightRequest="40">
-            <Grid ColumnDefinitions="Auto,*">
-                <Image Source="search.png" HeightRequest="20" WidthRequest="20" />
-                <Entry Grid.Column="1" Placeholder="Search" PlaceholderColor="Gray"/>
-            </Grid>
+        <Border
+        StrokeShape="RoundRectangle 20"
+        BackgroundColor="White"
+        Padding="15"
+        VerticalOptions="End"> 
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label x:Name="SongTitleLabel"
+               Text="Brak utworu"
+               FontSize="16"
+               FontAttributes="Bold"/>
+
+                <Label x:Name="SongArtistLabel"
+               Text=""
+               FontSize="12"
+               TextColor="Gray"/>
+
+                <Slider x:Name="ProgressSlider"
+                Minimum="0"
+                Maximum="100"
+                Value="0"
+                HeightRequest="30"/>
+
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="15" HorizontalOptions="Center">
+
+                    <Button Text="⏮"
+                    Clicked="PrevButton_Clicked"
+                    CornerRadius="25"
+                    WidthRequest="50"
+                    HeightRequest="50"
+                    BackgroundColor="#EEE"
+                    Grid.Column="0"/>
+
+                    <Button x:Name="PlayButton"
+                    Text="▶️"
+                    Clicked="PlayButton_Clicked"
+                    CornerRadius="25"
+                    WidthRequest="50"
+                    HeightRequest="50"
+                    BackgroundColor="#D6B8B8"
+                    Grid.Column="1"/>
+
+                    <Button Text="⏸"
+                    Clicked="PauseButton_Clicked"
+                    CornerRadius="25"
+                    WidthRequest="50"
+                    HeightRequest="50"
+                    BackgroundColor="#EEE"
+                    Grid.Column="2"/>
+
+                    <Button Text="⏭"
+                    Clicked="NextButton_Clicked"
+                    CornerRadius="25"
+                    WidthRequest="50"
+                    HeightRequest="50"
+                    BackgroundColor="#EEE"
+                    Grid.Column="3"/>
+
+                </Grid>
+
+            </VerticalStackLayout>
         </Border>
+
+
     </VerticalStackLayout>
-    </ScrollView>
 
 </ContentPage>
